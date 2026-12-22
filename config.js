@@ -5,7 +5,7 @@
 //
 // Fallback: leave proxyUrl empty and paste a key in apiKey (visible to anyone).
 window.POCKETLY_AI_CONFIG = {
-  proxyUrl: "",
+  proxyUrl: "https://pocketly-ai-proxy.pocketly19sh0190.workers.dev",
   apiKey: "",
   model: "gemini-3.1-flash-lite",
   fallbackModels: ["gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-3.5-flash-lite"],
