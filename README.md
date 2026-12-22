@@ -1,6 +1,6 @@
 # Pocketly AI
 
-The AI add-on for [Pocketly](https://19sh0190-ux.github.io/pocketly-website/) — a standalone chat website powered by Google Gemini.
+The AI add-on for [Pocketly](https://19sh0190-ux.github.io/pocketly-website.ai/) — a standalone chat website powered by Google Gemini.
 
 **Live site:** https://19sh0190-ux.github.io/pocketly-ai/
 
