@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocketly AI — Your money questions, answered</title>
+  <meta name="description" content="Pocketly AI is the add-on assistant for Pocketly. Ask about unit prices, offers, EMI, subscriptions and budgeting in plain language.">
+  <meta name="theme-color" content="#f3f7f4">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=gold">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("pocketlyAiTheme");
+        var theme = stored === "light" || stored === "dark" ? stored : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./" aria-label="Pocketly AI home">
+        <img src="./icon.svg?v=gold" width="38" height="38" alt="">
+        <span class="brand-copy">
+          <strong>Pocketly <em>AI</em></strong>
+          <small>Money answers, in plain language</small>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a class="toplink" id="websiteLink" href="https://19sh0190-ux.github.io/pocketly-website/" target="_blank" rel="noopener">Website</a>
+        <a class="toplink" id="appLink" href="https://19sh0190-ux.github.io/pocketly/" target="_blank" rel="noopener">Open Pocketly</a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+          <svg class="icon-sun" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M10 2.2v2M10 15.8v2M2.2 10h2M15.8 10h2M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M15.5 4.5l-1.4 1.4M5.9 14.1l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M16.4 12.2A6.9 6.9 0 0 1 7.8 3.6a6.9 6.9 0 1 0 8.6 8.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    <section class="intro">
+      <span class="eyebrow"><i aria-hidden="true"></i> Pocketly add-on</span>
+      <h1>Ask <em>Pocketly AI</em> before you spend.</h1>
+      <p>An AI assistant for smarter shopping and budgeting. Ask about unit prices, offers, EMI, subscriptions or your monthly budget — get a clear answer in seconds.</p>
+    </section>
+
+    <section class="chat-card" aria-label="Pocketly AI chat">
+      <div class="chat-head">
+        <div class="chat-title">
+          <span class="ai-orb" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.5l-1.9-5.7L4.5 10.9 10.1 9 12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.5 16.5 19.3 19l2.5.8-2.5.8-.8 2.5-.8-2.5-2.5-.8 2.5-.8.8-2.5Z" fill="currentColor" opacity=".65"/></svg>
+          </span>
+          <div>
+            <strong>Pocketly AI Assistant</strong>
+            <small id="chatStatus">Ready when you are</small>
+          </div>
+        </div>
+        <button class="ghost-btn" id="clearChat" type="button" title="Start a new chat">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true"><path d="M4 6.5h12M8 6.5V4.7c0-.4.3-.7.7-.7h2.6c.4 0 .7.3.7.7v1.8m-6.5 0 .6 9c0 .5.4.8.9.8h5.9c.5 0 .9-.3.9-.8l.6-9M8.2 9v4.8m3.6-4.8v4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          New chat
+        </button>
+      </div>
+
+      <div class="notice" id="keyNotice" hidden>
+        <strong>AI key not configured yet.</strong>
+        <span>Add your Google Gemini API key to <code>config.js</code> to switch Pocketly AI on.</span>
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a free key</a>
+      </div>
+
+      <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Conversation"></div>
+
+      <div class="suggestions" id="suggestions" aria-label="Suggested questions">
+        <button type="button" class="chip" data-prompt="Is a “buy 2 get 1 free” offer actually cheaper than buying one? Show me how to check.">Is buy 2 get 1 free worth it?</button>
+        <button type="button" class="chip" data-prompt="Explain unit price in simple terms with an Indian grocery example.">Unit price, simply explained</button>
+        <button type="button" class="chip" data-prompt="How do I compare a no-cost EMI offer with paying the full price today?">No-cost EMI vs paying full</button>
+        <button type="button" class="chip" data-prompt="Give me a simple 50-30-20 monthly budget plan for a beginner in India.">Help me plan a monthly budget</button>
+      </div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <label class="sr-only" for="promptInput">Ask Pocketly AI</label>
+        <textarea id="promptInput" rows="1" maxlength="4000" placeholder="Ask about a price, offer, EMI or budget…" enterkeyhint="send"></textarea>
+        <button class="send-btn" id="sendButton" type="submit" aria-label="Send message">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M3.2 10 16.8 3.6l-3.4 13-3.1-5.1L3.2 10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m10.3 11.5 3.6-3.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+      <p class="disclaimer">Answers are generated by Google Gemini and can be wrong. Double-check prices and terms before you pay. Never share card numbers, OTPs or bank passwords.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Pocketly AI — an add-on for <a id="footerWebsiteLink" href="https://19sh0190-ux.github.io/pocketly-website/" target="_blank" rel="noopener">Pocketly</a>.</span>
+      <span>Built for smarter spending in India.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
