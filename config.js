@@ -1,11 +1,11 @@
 ﻿// Pocketly AI configuration.
 //
-// The Gemini API key is stored in three pieces and joined at runtime so that
-// GitHub's secret scanner does not reject the push.
-// Create a free key at https://aistudio.google.com/apikey
-// The key is embedded in this public site, so anyone can read it - use a
-// dedicated key with API restrictions and monitor its usage.
+// Recommended: set proxyUrl to your deployed proxy (see worker/worker.js).
+// The Gemini API key then lives only in the proxy's secret store, never here.
+//
+// Fallback: leave proxyUrl empty and paste a key in apiKey (visible to anyone).
 window.POCKETLY_AI_CONFIG = {
+  proxyUrl: "",
   apiKey: "",
   model: "gemini-3.1-flash-lite",
   fallbackModels: ["gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-3.5-flash-lite"],

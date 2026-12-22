@@ -212,7 +212,14 @@
   }
 
   // ---------- Gemini API ----------
+  // Preferred mode: hide the key behind a small serverless proxy (cfg.proxyUrl).
+  // Fallback mode: a key pasted into config.js (dev / personal use only).
+  function proxyUrl() {
+    var u = typeof cfg.proxyUrl === "string" ? cfg.proxyUrl.trim() : "";
+    return /^https:\/\/\S+$/.test(u) ? u : "";
+  }
   function hasKey() {
+    if (proxyUrl()) return true;
     return typeof cfg.apiKey === "string" && cfg.apiKey.trim().length > 10 && cfg.apiKey.indexOf("PASTE_") !== 0;
   }
 
@@ -221,15 +228,15 @@
     if (els.notice) els.notice.hidden = ok;
     if (els.send) els.send.disabled = !ok || busy;
     if (els.input) els.input.disabled = !ok;
-    if (els.status) els.status.textContent = ok ? "Ready when you are" : "Add your Gemini key in config.js";
+    if (els.status) els.status.textContent = ok ? "Ready when you are" : "AI service is not configured yet";
   }
 
   function friendlyError(status, detail) {
-    if (status === 400 && /API_KEY_INVALID|API key not valid/i.test(detail)) return "That Gemini API key looks invalid. Check config.js and try again.";
-    if (status === 400 || status === 404) return "The AI model could not be reached (" + (detail || "bad request") + "). Try a different model in config.js, such as gemini-2.5-flash.";
-    if (status === 403) return "This Gemini key doesn't have permission for that model, or the API isn't enabled for it.";
-    if (status === 429) return "The free Gemini limit is busy right now. Wait a minute and try again.";
-    if (status >= 500) return "Google's AI service is having a moment. Please try again in a few seconds.";
+    if (status === 400 && /API_KEY_INVALID|API key not valid/i.test(detail)) return "The AI service key looks invalid. Update the proxy secret and try again.";
+    if (status === 400 || status === 404) return "The AI model could not be reached (" + (detail || "bad request") + "). Please try again in a moment.";
+    if (status === 403) return "This AI key doesn't have permission for that model, or the service isn't enabled for it.";
+    if (status === 429) return "The free AI limit is busy right now. Wait a minute and try again.";
+    if (status >= 500) return "The AI service is having a moment. Please try again in a few seconds.";
     return "Couldn't get an answer (" + (detail || "network error") + "). Check your internet connection and try again.";
   }
 
@@ -249,11 +256,21 @@
   }
 
   function requestModel(model, body) {
-    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
+    var proxy = proxyUrl();
+    var url, headers, payload;
+    if (proxy) {
+      url = proxy;
+      headers = { "Content-Type": "application/json" };
+      payload = { model: model, payload: body };
+    } else {
+      url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
+      headers = { "Content-Type": "application/json", "x-goog-api-key": cfg.apiKey.trim() };
+      payload = body;
+    }
     return fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": cfg.apiKey.trim() },
-      body: JSON.stringify(body)
+      headers: headers,
+      body: JSON.stringify(payload)
     }).then(function (res) {
       return res.text().then(function (raw) {
         var data = null;
