@@ -233,17 +233,23 @@
     return "Couldn't get an answer (" + (detail || "network error") + "). Check your internet connection and try again.";
   }
 
-  function callGemini(text) {
-    var model = (cfg.model || "gemini-2.5-flash").replace(/^models\//, "");
-    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
-    var contents = history.slice(-16).map(function (m) {
-      return { role: toApiRole(m.role), parts: [{ text: m.content }] };
+  // Primary model from config, then fallbacks if a model is retired, busy or over quota.
+  var FALLBACK_MODELS = ["gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-3.5-flash-lite"];
+  function modelChain() {
+    var primary = (cfg.model || "gemini-3.1-flash-lite").replace(/^models\//, "");
+    var list = [primary];
+    if (Array.isArray(cfg.fallbackModels)) list = list.concat(cfg.fallbackModels);
+    else list = list.concat(FALLBACK_MODELS);
+    var seen = {};
+    return list.map(function (m) { return String(m || "").replace(/^models\//, "").trim(); }).filter(function (m) {
+      if (!m || seen[m]) return false;
+      seen[m] = true;
+      return true;
     });
-    var body = {
-      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-      contents: contents,
-      generationConfig: { temperature: 0.6, maxOutputTokens: 900 }
-    };
+  }
+
+  function requestModel(model, body) {
+    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
     return fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": cfg.apiKey.trim() },
@@ -256,6 +262,7 @@
           var msg = data && data.error && data.error.message ? data.error.message : raw;
           var err = new Error(friendlyError(res.status, msg));
           err.status = res.status;
+          err.retryable = res.status === 404 || res.status === 429 || res.status >= 500 || /high demand|overloaded|not found|no longer available/i.test(msg);
           throw err;
         }
         var cand = data && data.candidates && data.candidates[0];
@@ -269,6 +276,28 @@
         return textOut;
       });
     });
+  }
+
+  function callGemini(text) {
+    var contents = history.slice(-16).map(function (m) {
+      return { role: toApiRole(m.role), parts: [{ text: m.content }] };
+    });
+    var body = {
+      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+      contents: contents,
+      generationConfig: { temperature: 0.6, maxOutputTokens: 900 }
+    };
+    var models = modelChain();
+    var lastErr = null;
+    function attempt(i) {
+      if (i >= models.length) return Promise.reject(lastErr || new Error("No AI model is available right now."));
+      return requestModel(models[i], body).catch(function (err) {
+        lastErr = err;
+        if (err && err.retryable && i + 1 < models.length) return attempt(i + 1);
+        throw err;
+      });
+    }
+    return attempt(0);
   }
 
   // ---------- Send flow ----------

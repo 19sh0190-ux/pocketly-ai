@@ -1,6 +1,6 @@
-# Pocketly AI
+﻿# Pocketly AI
 
-The AI add-on for [Pocketly](https://19sh0190-ux.github.io/pocketly-website.ai/) — a standalone chat website powered by Google Gemini.
+The AI add-on for [Pocketly](https://19sh0190-ux.github.io/pocketly-website.ai/) â€” a standalone chat website powered by Google Gemini.
 
 **Live site:** https://19sh0190-ux.github.io/pocketly-ai/
 
@@ -50,7 +50,7 @@ Then open the printed URL.
 
 ## Model
 
-`config.js` defaults to `gemini-2.5-flash`. You can change `model` to another Gemini model ID, for example `gemini-2.5-flash-lite` for cheaper/faster answers.
+`config.js` uses `gemini-3.1-flash-lite`. If a model is retired or busy, the app automatically falls back through `gemini-flash-lite-latest`, `gemini-2.5-flash-lite` and `gemini-3.5-flash-lite`. You can set `model` and an optional `fallbackModels` array in `config.js`.
 
 ## Privacy
 
