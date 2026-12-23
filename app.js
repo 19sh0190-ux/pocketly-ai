@@ -321,7 +321,7 @@
   function send(text) {
     var prompt = String(text || "").trim();
     if (!prompt || busy) return;
-    if (!hasKey()) { toast("Add your Gemini API key in config.js first"); return; }
+    if (!hasKey()) { toast("Add your AI API key in config.js first"); return; }
 
     busy = true;
     refreshKeyState();
@@ -394,7 +394,7 @@
       if (!chip) return;
       var prompt = chip.getAttribute("data-prompt") || chip.textContent;
       if (!hasKey()) {
-        toast("Add your Gemini API key in config.js first");
+        toast("Add your AI API key in config.js first");
         return;
       }
       if (els.input && !els.input.disabled) els.input.value = prompt;
