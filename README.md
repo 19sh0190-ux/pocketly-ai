@@ -1,6 +1,6 @@
 ﻿# Pocketly AI
 
-The AI add-on for [Pocketly](https://19sh0190-ux.github.io/pocketly-website.ai/) — a standalone chat website powered by Google Gemini.
+The AI add-on for [Pocketly](https://19sh0190-ux.github.io/pocketly-website/) — a standalone chat website powered by Google Gemini.
 
 **Live site:** https://19sh0190-ux.github.io/pocketly-ai/
 
@@ -17,7 +17,7 @@ The AI add-on for [Pocketly](https://19sh0190-ux.github.io/pocketly-website.ai/)
 | File | Purpose |
 | --- | --- |
 | `index.html` | Page markup |
-| `styles.css` | Emerald Ledger styling (light + dark) |
+| `styles.css` | Warm-gold styling (light + dark) |
 | `app.js` | Chat logic, markdown rendering, API call |
 | `config.js` | Proxy URL and model settings |
 | `worker/worker.js` | Cloudflare Worker that hides the Gemini API key |

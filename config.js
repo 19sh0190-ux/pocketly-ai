@@ -9,6 +9,6 @@ window.POCKETLY_AI_CONFIG = {
   apiKey: "",
   model: "gemini-3.1-flash-lite",
   fallbackModels: ["gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-3.5-flash-lite"],
-  appUrl: "https://19sh0190-ux.github.io/pocketly.ai/",
-  websiteUrl: "https://19sh0190-ux.github.io/pocketly-website.ai/"
+  appUrl: "https://19sh0190-ux.github.io/pocketly/",
+  websiteUrl: "https://19sh0190-ux.github.io/pocketly-website/"
 };
