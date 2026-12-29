@@ -7,9 +7,6 @@
   <meta name="description" content="Pocketly AI is the add-on assistant for Pocketly. Ask about unit prices, offers, EMI, subscriptions and budgeting in plain language.">
   <meta name="theme-color" content="#f3f7f4">
   <link rel="icon" type="image/svg+xml" href="./icon.svg?v=gold">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <script>
     (function () {
@@ -34,7 +31,10 @@
       </a>
       <nav class="topnav" aria-label="Primary">
         <a class="toplink" id="websiteLink" href="https://19sh0190-ux.github.io/pocketly-website.ai/" target="_blank" rel="noopener">Website</a>
-        <a class="toplink" id="appLink" href="https://19sh0190-ux.github.io/pocketly.ai/" target="_blank" rel="noopener">Open Pocketly</a>
+        <a class="toplink toplink-primary" id="appLink" href="https://19sh0190-ux.github.io/pocketly.ai/" target="_blank" rel="noopener">
+          Open Pocketly
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true"><path d="M6 14 14 6m0 0H8m6 0v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch color theme">
           <svg class="icon-sun" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M10 2.2v2M10 15.8v2M2.2 10h2M15.8 10h2M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M15.5 4.5l-1.4 1.4M5.9 14.1l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           <svg class="icon-moon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M16.4 12.2A6.9 6.9 0 0 1 7.8 3.6a6.9 6.9 0 1 0 8.6 8.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
@@ -46,8 +46,17 @@
   <main class="wrap main">
     <section class="intro">
       <span class="eyebrow"><i aria-hidden="true"></i> Pocketly add-on</span>
-      <h1>Ask <em>Pocketly AI</em> before you spend.</h1>
-      <p>An AI assistant for smarter shopping and budgeting. Ask about unit prices, offers, EMI, subscriptions or your monthly budget — get a clear answer in seconds.</p>
+      <div class="intro-grid">
+        <h1>Ask <em>Pocketly AI</em> before you spend.</h1>
+        <div class="intro-side">
+          <p>An AI assistant for smarter shopping and budgeting. Ask about unit prices, offers, EMI, subscriptions or your monthly budget — get a clear answer in seconds.</p>
+          <ul class="intro-facts" aria-label="How Pocketly AI works">
+            <li><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="m3.5 8.2 3 3 6-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Plain-language answers with the quick maths</li>
+            <li><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="m3.5 8.2 3 3 6-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Chat history stays on this device</li>
+            <li><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="m3.5 8.2 3 3 6-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>No sign-up, no card details needed</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="chat-card" aria-label="Pocketly AI chat">
@@ -76,6 +85,7 @@
       <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Conversation"></div>
 
       <div class="suggestions" id="suggestions" aria-label="Suggested questions">
+        <p class="suggestions-label">Try asking</p>
         <button type="button" class="chip" data-prompt="Is a “buy 2 get 1 free” offer actually cheaper than buying one? Show me how to check.">Is buy 2 get 1 free worth it?</button>
         <button type="button" class="chip" data-prompt="Explain unit price in simple terms with an Indian grocery example.">Unit price, simply explained</button>
         <button type="button" class="chip" data-prompt="How do I compare a no-cost EMI offer with paying the full price today?">No-cost EMI vs paying full</button>
@@ -84,11 +94,12 @@
 
       <form class="composer" id="composer" autocomplete="off">
         <label class="sr-only" for="promptInput">Ask Pocketly AI</label>
-        <textarea id="promptInput" rows="1" maxlength="4000" placeholder="Ask about a price, offer, EMI or budget…" enterkeyhint="send"></textarea>
+        <textarea id="promptInput" rows="1" maxlength="4000" placeholder="Ask about a price or offer…" enterkeyhint="send"></textarea>
         <button class="send-btn" id="sendButton" type="submit" aria-label="Send message">
           <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M3.2 10 16.8 3.6l-3.4 13-3.1-5.1L3.2 10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m10.3 11.5 3.6-3.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         </button>
       </form>
+      <p class="composer-hint"><kbd>Enter</kbd> sends <span aria-hidden="true">·</span> <kbd>Shift</kbd> + <kbd>Enter</kbd> adds a line</p>
       <p class="disclaimer">Answers are AI-generated and can be wrong. Double-check prices and terms before you pay. Never share card numbers, OTPs or bank passwords.</p>
     </section>
   </main>
